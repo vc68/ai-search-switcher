@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>AI 搜索模式</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="head">
+      <div class="logo">✦</div>
+      <div class="titles">
+        <div class="title">AI 搜索模式</div>
+        <div class="status" id="status">读取中…</div>
+      </div>
+      <label class="switch" title="总开关">
+        <input type="checkbox" id="enabled" />
+        <span class="track"><span class="knob"></span></span>
+      </label>
+    </header>
+
+    <section class="block">
+      <div class="label">搜索引擎</div>
+      <div class="seg" id="engineSeg">
+        <button type="button" data-engine="google">Google</button>
+        <button type="button" data-engine="bing">Bing</button>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="label">搜索模式</div>
+      <div class="seg" id="modeSeg">
+        <button type="button" data-mode="ai">AI 模式</button>
+        <button type="button" data-mode="web">网页搜索</button>
+      </div>
+    </section>
+
+    <form class="search" id="searchForm">
+      <input id="q" type="text" placeholder="用当前设置搜索…" autocomplete="off" spellcheck="false" />
+      <button type="submit" title="搜索（回车）">搜索</button>
+    </form>
+
+    <div class="preview" id="preview"></div>
+
+    <footer class="foot">
+      <button type="button" id="pauseBtn">暂停 1 小时</button>
+      <button type="button" id="optionsBtn">高级设置</button>
+    </footer>
+
+    <script src="shared/defaults.js"></script>
+    <script src="shared/engines.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

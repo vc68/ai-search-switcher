@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>AI 搜索模式 · 设置</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div class="logo">✦</div>
+        <div>
+          <h1>AI 搜索模式</h1>
+          <p class="sub">把 Google / Bing 的搜索切到 AI 模式，并让两者互相替代</p>
+        </div>
+        <div class="saved" id="saved">已保存</div>
+      </header>
+
+      <section class="card">
+        <h2>接管行为</h2>
+
+        <div class="row">
+          <div class="txt">
+            <div class="name">总开关</div>
+            <div class="desc">关闭后不拦截任何搜索，只在弹窗里手动搜索。</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="enabled" /><span class="track"><span class="knob"></span></span></label>
+        </div>
+
+        <div class="row">
+          <div class="txt">
+            <div class="name">首选搜索引擎</div>
+            <div class="desc">打开 Google 的搜索会被转到 Bing，反之亦然。</div>
+          </div>
+          <select id="engine">
+            <option value="google">Google</option>
+            <option value="bing">Bing</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <div class="txt">
+            <div class="name">首选搜索模式</div>
+            <div class="desc">AI 模式 = Google 的 AI Mode / Bing 的 Copilot 搜索。</div>
+          </div>
+          <select id="mode">
+            <option value="ai">AI 模式</option>
+            <option value="web">网页搜索</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <div class="txt">
+            <div class="name">统一搜索引擎</div>
+            <div class="desc">把另一个引擎的搜索也搬到首选引擎上。关掉后只改模式、不改引擎。</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="unifyEngine" /><span class="track"><span class="knob"></span></span></label>
+        </div>
+
+        <div class="row">
+          <div class="txt">
+            <div class="name">强制搜索模式</div>
+            <div class="desc">把普通结果页也换成 AI 模式。关掉后只换引擎、不动模式。</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="applyMode" /><span class="track"><span class="knob"></span></span></label>
+        </div>
+
+        <div class="row">
+          <div class="txt">
+            <div class="name">保留原域名</div>
+            <div class="desc">同引擎互转时沿用原域名（google.com.hk、cn.bing.com），保住本地化结果。</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="keepHost" /><span class="track"><span class="knob"></span></span></label>
+        </div>
+
+        <div class="row">
+          <div class="txt">
+            <div class="name">结果页悬浮按钮</div>
+            <div class="desc">在搜索页右下角显示「AI 模式 / 换 Bing」小按钮。</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="showWidget" /><span class="track"><span class="knob"></span></span></label>
+        </div>
+
+        <div class="row">
+          <div class="txt">
+            <div class="name">保留搜索参数</div>
+            <div class="desc">改写时带上原地址的 <code>hl</code> / <code>gl</code> / <code>num</code> 等参数，避免把界面语言和结果数量偏好弄丢。</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="keepParams" /><span class="track"><span class="knob"></span></span></label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>搜索地址模板</h2>
+        <p class="note">
+          高级用法。<code>{q}</code> 会被替换成搜索词。若哪天官方改了地址格式（AI 模式换参数等），在这里改一行就能修好，不用重新安装。
+        </p>
+
+        <div class="tpl">
+          <label for="tpl-googleAI">Google · AI 模式</label>
+          <input id="tpl-googleAI" type="text" spellcheck="false" />
+        </div>
+        <div class="tpl">
+          <label for="tpl-googleWeb">Google · 网页搜索</label>
+          <input id="tpl-googleWeb" type="text" spellcheck="false" />
+        </div>
+        <div class="tpl">
+          <label for="tpl-bingAI">Bing · Copilot 搜索</label>
+          <input id="tpl-bingAI" type="text" spellcheck="false" />
+        </div>
+        <div class="tpl">
+          <label for="tpl-bingWeb">Bing · 网页搜索</label>
+          <input id="tpl-bingWeb" type="text" spellcheck="false" />
+        </div>
+
+        <div class="actions">
+          <button type="button" id="resetTpl" class="ghost">恢复默认模板</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>想要「真正的」默认搜索引擎？</h2>
+        <p class="note">
+          Chrome 不允许扩展直接修改默认搜索引擎，本插件是靠改写搜索地址实现同等效果的。如果你想要更彻底的效果（新标签页、地址栏、右键全都生效），
+          可以手动把下面这条地址加进 Chrome 的自定义搜索引擎，再设为默认 —— 两者可以一起用。
+        </p>
+
+        <div class="copy-row">
+          <div class="copy-txt">
+            <div class="name">Google AI 模式</div>
+            <code>https://www.google.com/search?q=%s&amp;udm=50</code>
+          </div>
+          <button type="button" class="ghost" data-copy="https://www.google.com/search?q=%s&udm=50">复制</button>
+        </div>
+        <div class="copy-row">
+          <div class="copy-txt">
+            <div class="name">Bing Copilot 搜索</div>
+            <code>https://www.bing.com/copilotsearch?q=%s</code>
+          </div>
+          <button type="button" class="ghost" data-copy="https://www.bing.com/copilotsearch?q=%s">复制</button>
+        </div>
+
+        <ol class="steps">
+          <li>打开 <code>chrome://settings/searchEngines</code></li>
+          <li>在「网站搜索」里点「添加」，名称随意（例如 <b>Google AI</b>），快捷字词填 <b>gai</b>，网址粘贴上面的地址</li>
+          <li>保存后，在「地址栏中使用的搜索引擎」里把它设为默认</li>
+        </ol>
+      </section>
+
+      <section class="card">
+        <h2>已知行为</h2>
+        <ul class="bullets">
+          <li>改写发生在页面开始加载之前，但偶尔仍会闪一下原引擎的页面 —— 这是用重定向模拟「换搜索引擎」的代价。</li>
+          <li>图片 / 视频 / 地图 / 新闻等垂直搜索不会被接管，避免你点开的标签页被顶掉。</li>
+          <li>在结果页里改词、翻页也不会被改写，只有地址栏输入、新开搜索才会。</li>
+          <li>地址栏输入 <b>ai</b> 空格 关键词，可以随时用当前设置搜索。</li>
+        </ul>
+      </section>
+
+      <div class="footer">
+        <button type="button" id="resetAll" class="ghost danger">恢复全部默认设置</button>
+        <span class="ver" id="ver"></span>
+      </div>
+    </div>
+
+    <script src="shared/defaults.js"></script>
+    <script src="shared/engines.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

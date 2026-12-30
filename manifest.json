@@ -1,0 +1,103 @@
+{
+  "manifest_version": 3,
+  "name": "AI 搜索模式 · 谷歌/必应互换",
+  "version": "1.1.0",
+  "description": "把 Google / Bing 的搜索一键切到 AI 模式（AI Mode / Copilot 搜索），并可自由互换两者作为浏览器的搜索引擎。",
+  "minimum_chrome_version": "111",
+  "permissions": ["storage", "webNavigation", "tabs", "contextMenus", "omnibox", "alarms"],
+  "host_permissions": [
+    "*://*.google.com/*", "*://*.google.com.hk/*", "*://*.google.com.tw/*", "*://*.google.com.cn/*",
+    "*://*.google.com.sg/*", "*://*.google.com.my/*", "*://*.google.com.ph/*", "*://*.google.com.vn/*",
+    "*://*.google.com.au/*", "*://*.google.com.br/*", "*://*.google.com.mx/*", "*://*.google.com.ar/*",
+    "*://*.google.com.co/*", "*://*.google.com.pe/*", "*://*.google.com.ua/*", "*://*.google.com.eg/*",
+    "*://*.google.com.sa/*", "*://*.google.com.tr/*", "*://*.google.com.pk/*", "*://*.google.com.bd/*",
+    "*://*.google.com.ng/*", "*://*.google.com.kw/*", "*://*.google.com.qa/*", "*://*.google.com.om/*",
+    "*://*.google.com.bh/*", "*://*.google.com.jo/*", "*://*.google.com.lb/*", "*://*.google.com.kh/*",
+    "*://*.google.com.mm/*", "*://*.google.com.np/*", "*://*.google.com.lk/*", "*://*.google.com.pr/*",
+    "*://*.google.com.do/*", "*://*.google.com.gt/*", "*://*.google.com.sv/*", "*://*.google.com.hn/*",
+    "*://*.google.com.ni/*", "*://*.google.com.pa/*", "*://*.google.com.py/*", "*://*.google.com.uy/*",
+    "*://*.google.com.ve/*", "*://*.google.com.bo/*", "*://*.google.com.ec/*",
+    "*://*.google.co.jp/*", "*://*.google.co.kr/*", "*://*.google.co.uk/*", "*://*.google.co.in/*",
+    "*://*.google.co.id/*", "*://*.google.co.nz/*", "*://*.google.co.za/*", "*://*.google.co.th/*",
+    "*://*.google.co.il/*", "*://*.google.co.ke/*",
+    "*://*.google.de/*", "*://*.google.fr/*", "*://*.google.it/*", "*://*.google.es/*",
+    "*://*.google.nl/*", "*://*.google.ru/*", "*://*.google.pl/*", "*://*.google.se/*",
+    "*://*.google.no/*", "*://*.google.dk/*", "*://*.google.fi/*", "*://*.google.ch/*",
+    "*://*.google.at/*", "*://*.google.be/*", "*://*.google.cz/*", "*://*.google.pt/*",
+    "*://*.google.gr/*", "*://*.google.ie/*", "*://*.google.hu/*", "*://*.google.ro/*",
+    "*://*.google.sk/*", "*://*.google.bg/*", "*://*.google.hr/*", "*://*.google.lt/*",
+    "*://*.google.lv/*", "*://*.google.ee/*", "*://*.google.si/*", "*://*.google.lu/*",
+    "*://*.google.cat/*", "*://*.google.is/*", "*://*.google.rs/*", "*://*.google.ba/*",
+    "*://*.google.mk/*", "*://*.google.al/*", "*://*.google.az/*", "*://*.google.by/*",
+    "*://*.google.kz/*", "*://*.google.md/*", "*://*.google.ge/*", "*://*.google.am/*",
+    "*://*.google.mn/*", "*://*.google.la/*", "*://*.google.iq/*", "*://*.google.ps/*",
+    "*://*.bing.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AI 搜索模式",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "omnibox": {
+    "keyword": "ai"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+G" },
+      "description": "打开 AI 搜索模式弹窗"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.google.com/*", "*://*.google.com.hk/*", "*://*.google.com.tw/*", "*://*.google.com.cn/*",
+        "*://*.google.com.sg/*", "*://*.google.com.my/*", "*://*.google.com.ph/*", "*://*.google.com.vn/*",
+        "*://*.google.com.au/*", "*://*.google.com.br/*", "*://*.google.com.mx/*", "*://*.google.com.ar/*",
+        "*://*.google.com.co/*", "*://*.google.com.pe/*", "*://*.google.com.ua/*", "*://*.google.com.eg/*",
+        "*://*.google.com.sa/*", "*://*.google.com.tr/*", "*://*.google.com.pk/*", "*://*.google.com.bd/*",
+        "*://*.google.com.ng/*", "*://*.google.com.kw/*", "*://*.google.com.qa/*", "*://*.google.com.om/*",
+        "*://*.google.com.bh/*", "*://*.google.com.jo/*", "*://*.google.com.lb/*", "*://*.google.com.kh/*",
+        "*://*.google.com.mm/*", "*://*.google.com.np/*", "*://*.google.com.lk/*", "*://*.google.com.pr/*",
+        "*://*.google.com.do/*", "*://*.google.com.gt/*", "*://*.google.com.sv/*", "*://*.google.com.hn/*",
+        "*://*.google.com.ni/*", "*://*.google.com.pa/*", "*://*.google.com.py/*", "*://*.google.com.uy/*",
+        "*://*.google.com.ve/*", "*://*.google.com.bo/*", "*://*.google.com.ec/*",
+        "*://*.google.co.jp/*", "*://*.google.co.kr/*", "*://*.google.co.uk/*", "*://*.google.co.in/*",
+        "*://*.google.co.id/*", "*://*.google.co.nz/*", "*://*.google.co.za/*", "*://*.google.co.th/*",
+        "*://*.google.co.il/*", "*://*.google.co.ke/*",
+        "*://*.google.de/*", "*://*.google.fr/*", "*://*.google.it/*", "*://*.google.es/*",
+        "*://*.google.nl/*", "*://*.google.ru/*", "*://*.google.pl/*", "*://*.google.se/*",
+        "*://*.google.no/*", "*://*.google.dk/*", "*://*.google.fi/*", "*://*.google.ch/*",
+        "*://*.google.at/*", "*://*.google.be/*", "*://*.google.cz/*", "*://*.google.pt/*",
+        "*://*.google.gr/*", "*://*.google.ie/*", "*://*.google.hu/*", "*://*.google.ro/*",
+        "*://*.google.sk/*", "*://*.google.bg/*", "*://*.google.hr/*", "*://*.google.lt/*",
+        "*://*.google.lv/*", "*://*.google.ee/*", "*://*.google.si/*", "*://*.google.lu/*",
+        "*://*.google.cat/*", "*://*.google.is/*", "*://*.google.rs/*", "*://*.google.ba/*",
+        "*://*.google.mk/*", "*://*.google.al/*", "*://*.google.az/*", "*://*.google.by/*",
+        "*://*.google.kz/*", "*://*.google.md/*", "*://*.google.ge/*", "*://*.google.am/*",
+        "*://*.google.mn/*", "*://*.google.la/*", "*://*.google.iq/*", "*://*.google.ps/*",
+        "*://*.bing.com/*"
+      ],
+      "js": ["shared/defaults.js", "shared/engines.js", "content/widget.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}
